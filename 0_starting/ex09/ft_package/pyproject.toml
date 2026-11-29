@@ -12,5 +12,5 @@ authors = [
     {name = "malapoug"}
 ]
 
-[tool.setuptools.paceages.find]
+[tool.setuptools.packages.find]
 where = ["ft_module"]
