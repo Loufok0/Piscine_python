@@ -6,12 +6,11 @@ def ft_load(path: str) -> list:
 
     try:
         with Im.open(path) as im:
-            data = np.array(im.get_flattened_data())
+            data = np.asarray(im)
 
-            x, y = im.size
-            print(f"The shape of image is: ({x}, {y}, {data.shape[1]})")
+            print(f"The shape of image is: {data.shape}")
 
-            return im.get_flattened_data()
+            return data
 
     except FileNotFoundError as e:
         print(f"Error: {e}")
@@ -19,3 +18,6 @@ def ft_load(path: str) -> list:
         print(f"Error: {e}")
     except Exception as e:
         print(f"Other error: {e}")
+
+
+# ft_load("./animal.jpeg")
