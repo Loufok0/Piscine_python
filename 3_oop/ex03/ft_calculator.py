@@ -1,21 +1,31 @@
 class calculator:
-    # your code here
+    """Calculator doc"""
 
+    def __init__(self, vector) -> None:
+        self.vector = vector
+
+    @staticmethod
+    def _decorator(f):
+        def printf(self, object):
+            f(self, object)
+            print(self.vector)
+        return printf
+
+    @_decorator
     def __add__(self, object) -> None:
-        pass
-        # your code here
+        self.vector = [x + object for x in self.vector]
 
+    @_decorator
     def __mul__(self, object) -> None:
-        pass
+        self.vector = [x * object for x in self.vector]
 
-        # your code here
-
+    @_decorator
     def __sub__(self, object) -> None:
-        pass
+        self.vector = [x - object for x in self.vector]
 
-        # your code here
-
+    @_decorator
     def __truediv__(self, object) -> None:
-        pass
-
-        # your code here
+        if object == 0:
+            print("Div by 0: no changes mades")
+            return
+        self.vector = [x / object for x in self.vector]
